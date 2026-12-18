@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-18
+
 ### Added
 
 - Rehlko cloud integration: sign in with the Rehlko (ex-Kohler Oncue) account, each generator is discovered as a read-only device (engine state, power source, running, load, voltages, engine speed, oil pressure, temperatures, run hours, maintenance and exercise dates).
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The demo devices, scene trigger, action and widget of the template (weather station, plug, light, switch, motion sensor, camera, Open-Meteo).
 
-[Unreleased]: https://github.com/gboulvin/gladys-rehlko/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-rehlko/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-rehlko/releases/tag/v1.1.0
