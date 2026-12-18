@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2a4a"/>
+      <stop offset="1" stop-color="#14508a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- generator body -->
+  <g transform="translate(400 215)">
+    <rect x="-150" y="-70" width="300" height="150" rx="18" fill="#f2f5f8"/>
+    <rect x="-135" y="-55" width="270" height="120" rx="10" fill="#d6dee6"/>
+    <g stroke="#8fa0b0" stroke-width="6" stroke-linecap="round">
+      <line x1="-110" y1="-35" x2="-40" y2="-35"/><line x1="-110" y1="-15" x2="-40" y2="-15"/>
+      <line x1="-110" y1="5" x2="-40" y2="5"/><line x1="-110" y1="25" x2="-40" y2="25"/>
+      <line x1="-110" y1="45" x2="-40" y2="45"/>
+    </g>
+    <rect x="-130" y="80" width="30" height="22" rx="4" fill="#52606d"/>
+    <rect x="100" y="80" width="30" height="22" rx="4" fill="#52606d"/>
+    <!-- lightning bolt -->
+    <polygon points="30,-48 -10,10 20,10 5,52 62,-12 28,-12 48,-48" fill="#ffb81c"/>
+  </g>
+  <text x="400" y="395" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="92" font-weight="700" fill="#ffffff">Rehlko</text>
+  <text x="400" y="445" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="28" fill="#bcd3ea">Generators · Gladys Assistant</text>
+</svg>

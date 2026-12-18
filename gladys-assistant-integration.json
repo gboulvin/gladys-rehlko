@@ -4,176 +4,360 @@
   "name": "Rehlko",
   "description": {
     "en": "Rehlko generators (formerly Kohler, Oncue): status, fuel, battery, run hours",
-    "fr": "Intégration Rehlko pour Gladys Assistant.",
-    "de": "Rehlko-Integration für Gladys Assistant.",
-    "es": "Integración de Rehlko para Gladys Assistant."
+    "fr": "Générateurs Rehlko (ex-Kohler) : état, batterie, heures de marche, source",
+    "de": "Rehlko-Generatoren (ex-Kohler): Status, Batterie, Betriebsstunden, Quelle",
+    "es": "Generadores Rehlko (ex-Kohler): estado, batería, horas de uso y fuente"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-rehlko:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-rehlko/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with the account of the Rehlko mobile app (formerly Kohler Oncue). Your generators are then found automatically. The integration only reads data.",
+        "fr": "Connectez-vous avec le compte de l'application mobile Rehlko (ex-Kohler Oncue). Vos générateurs sont alors trouvés automatiquement. L'intégration ne fait que lire les données.",
+        "de": "Melden Sie sich mit dem Konto der Rehlko-App an (früher Kohler Oncue). Ihre Generatoren werden automatisch gefunden. Die Integration liest nur Daten.",
+        "es": "Inicie sesión con la cuenta de la app móvil de Rehlko (antes Kohler Oncue). Sus generadores se encuentran automáticamente. La integración solo lee datos."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.home-assistant.io/integrations/rehlko/",
+          "label": {
+            "en": "Home Assistant documentation",
+            "fr": "Documentation Home Assistant",
+            "de": "Home-Assistant-Dokumentation",
+            "es": "Documentación de Home Assistant"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Email",
+        "fr": "Email",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Email of your Rehlko account.",
+        "fr": "Email de votre compte Rehlko.",
+        "de": "E-Mail Ihres Rehlko-Kontos.",
+        "es": "Correo de su cuenta de Rehlko."
+      },
+      "placeholder": {
+        "en": "name@example.com",
+        "fr": "nom@exemple.fr",
+        "de": "name@beispiel.de",
+        "es": "nombre@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "description": {
+        "en": "Password of your Rehlko account.",
+        "fr": "Mot de passe de votre compte Rehlko.",
+        "de": "Passwort Ihres Rehlko-Kontos.",
+        "es": "Contraseña de su cuenta de Rehlko."
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often each generator is read, in seconds (the cloud updates every few minutes).",
+        "fr": "Fréquence de lecture de chaque générateur, en secondes (le cloud se met à jour toutes les quelques minutes).",
+        "de": "Wie oft jeder Generator gelesen wird, in Sekunden (die Cloud aktualisiert alle paar Minuten).",
+        "es": "Frecuencia de lectura de cada generador, en segundos (la nube se actualiza cada pocos minutos)."
       },
       "required": false,
-      "default": 300,
+      "default": 600,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the Rehlko account",
+        "fr": "Tester le compte Rehlko",
+        "de": "Rehlko-Konto testen",
+        "es": "Probar la cuenta de Rehlko"
+      },
+      "timeout_seconds": 45
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "generator_started",
+      "label": {
+        "en": "Generator started",
+        "fr": "Générateur démarré",
+        "de": "Generator gestartet",
+        "es": "Generador arrancado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A generator started (power outage or exercise run).",
+        "fr": "Un générateur a démarré (coupure de courant ou essai).",
+        "de": "Ein Generator ist gestartet (Stromausfall oder Testlauf).",
+        "es": "Un generador arrancó (corte de luz o prueba)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Generator",
+            "fr": "Générateur",
+            "de": "Generator",
+            "es": "Generador"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "engine_state",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Engine state",
+            "fr": "État du moteur",
+            "de": "Motorstatus",
+            "es": "Estado del motor"
+          }
+        },
+        {
+          "key": "power_source",
+          "type": "string",
+          "label": {
+            "en": "Power source",
+            "fr": "Source d'énergie",
+            "de": "Energiequelle",
+            "es": "Fuente de energía"
+          }
+        }
+      ]
+    },
+    {
+      "key": "generator_stopped",
+      "label": {
+        "en": "Generator stopped",
+        "fr": "Générateur arrêté",
+        "de": "Generator gestoppt",
+        "es": "Generador detenido"
+      },
+      "description": {
+        "en": "A generator that was running has stopped.",
+        "fr": "Un générateur en marche s'est arrêté.",
+        "de": "Ein laufender Generator wurde gestoppt.",
+        "es": "Un generador en marcha se detuvo."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Generator",
+            "fr": "Générateur",
+            "de": "Generator",
+            "es": "Generador"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "engine_state",
+          "type": "string",
+          "label": {
+            "en": "Engine state",
+            "fr": "État du moteur",
+            "de": "Motorstatus",
+            "es": "Estado del motor"
+          }
+        },
+        {
+          "key": "power_source",
+          "type": "string",
+          "label": {
+            "en": "Power source",
+            "fr": "Source d'énergie",
+            "de": "Energiequelle",
+            "es": "Fuente de energía"
+          }
+        }
+      ]
+    },
+    {
+      "key": "power_source_changed",
+      "label": {
+        "en": "Power source changed",
+        "fr": "Source d'énergie changée",
+        "de": "Energiequelle gewechselt",
+        "es": "Fuente de energía cambiada"
+      },
+      "description": {
+        "en": "The house switched between utility and generator power.",
+        "fr": "La maison est passée du réseau au générateur, ou inversement.",
+        "de": "Das Haus wechselte zwischen Netz und Generator.",
+        "es": "La casa cambió entre la red y el generador."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Generator",
+            "fr": "Générateur",
+            "de": "Generator",
+            "es": "Generador"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "engine_state",
+          "type": "string",
+          "label": {
+            "en": "Engine state",
+            "fr": "État du moteur",
+            "de": "Motorstatus",
+            "es": "Estado del motor"
+          }
+        },
+        {
+          "key": "power_source",
+          "type": "string",
+          "label": {
+            "en": "Power source",
+            "fr": "Source d'énergie",
+            "de": "Energiequelle",
+            "es": "Fuente de energía"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_generator",
+      "label": {
+        "en": "Refresh a generator",
+        "fr": "Rafraîchir un générateur",
+        "de": "Generator aktualisieren",
+        "es": "Actualizar un generador"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read a generator now, without waiting for the refresh interval.",
+        "fr": "Lit un générateur maintenant, sans attendre l'intervalle.",
+        "de": "Liest einen Generator sofort, ohne das Intervall abzuwarten.",
+        "es": "Lee un generador ahora, sin esperar al intervalo."
+      },
+      "timeout_seconds": 45,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Generator",
+            "fr": "Générateur",
+            "de": "Generator",
+            "es": "Generador"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "refreshed",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Refreshed",
+            "fr": "Rafraîchi",
+            "de": "Aktualisiert",
+            "es": "Actualizado"
+          }
+        },
+        {
+          "key": "running",
+          "type": "boolean",
+          "label": {
+            "en": "Running",
+            "fr": "En marche",
+            "de": "Läuft",
+            "es": "En marcha"
+          }
+        },
+        {
+          "key": "engine_state",
+          "type": "string",
+          "label": {
+            "en": "Engine state",
+            "fr": "État du moteur",
+            "de": "Motorstatus",
+            "es": "Estado del motor"
+          }
+        },
+        {
+          "key": "power_source",
+          "type": "string",
+          "label": {
+            "en": "Power source",
+            "fr": "Source d'énergie",
+            "de": "Energiequelle",
+            "es": "Fuente de energía"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "generators",
+      "label": {
+        "en": "Generators",
+        "fr": "Générateurs",
+        "de": "Generatoren",
+        "es": "Generadores"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Engine state and power source of each generator, with a refresh button.",
+        "fr": "État du moteur et source d'énergie de chaque générateur, avec un bouton de rafraîchissement.",
+        "de": "Motorstatus und Energiequelle jedes Generators, mit Aktualisieren-Schaltfläche.",
+        "es": "Estado del motor y fuente de energía de cada generador, con botón de actualizar."
+      },
+      "icon": "zap",
+      "action_timeout_seconds": 45
     }
   ]
 }
